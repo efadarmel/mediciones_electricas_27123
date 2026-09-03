@@ -69,7 +69,7 @@ vload = vs - is.*(rn+rl);
 % --- PARÁMETROS DE LA TENSIÓN EN LA CARGA ---
 Vrms = sqrt((1/N).*sum(vload.^2));   % Valor eficaz (RMS) de la tensión en la carga.
 Vm = (1/N).*sum(vload);              % Valor medio de la tensión (componente DC).
-Vaav = mean(abs(vload));             % Valor medio absoluto.
+Vaav = (1/N)*sum(abs(vload));             % Valor medio absoluto.
 Vp = max(abs(vload));                % Valor pico absoluto de la tensión.
 FCv = Vp/Vrms;                       % Factor de Cresta de tensión.
 FFv = Vrms/Vaav;                     % Factor de Forma de tensión.
@@ -78,7 +78,7 @@ table(Vrms,Vm,Vaav,Vp,FFv,FCv)       % Imprime resumen de tensión.
 % --- PARÁMETROS DE LA CORRIENTE EN LA CARGA ---
 Irms = sqrt((1/N).*sum(is.^2));     % Valor eficaz (RMS) de la corriente.
 Im = (1/N)*sum(is);                 % Valor medio de la corriente.
-Iaav = mean(abs(is));               % Valor medio absoluto
+Iaav = (1/N)*sum(abs(is));          % Valor medio absoluto
 Ip = max(abs(is));                  % Valor pico de la corriente.
 FCi = Ip/Irms;                      % Factor de Cresta de corriente.
 FFi = Irms/Iaav;                    % Factor de Forma de corriente.
@@ -86,7 +86,7 @@ table(Irms,Im,Iaav,Ip,FFi,FCi)      % Imprime resumen de corriente.
 
 % --- CÁLCULO DE POTENCIAS ---
 p1 = vload.*is;                % Potencia instantánea - punto a punto (Vector).
-P1 = mean(p1);                 % Potencia Activa (P): Promedio de la potencia instantánea (W).
+P1 = (1/N)*sum(p1);            % Potencia Activa (P): Promedio de la potencia instantánea (W).
 S1 = Vrms.*Irms;               % Potencia Aparente (S): Producto de valores RMS (VA).
 Q1 = sqrt(S1^2-P1^2);          % Potencia Reactiva (Q): Usando el triángulo de potencias (VAR).
 fp = P1/S1;                    % Factor de Potencia (FP).
